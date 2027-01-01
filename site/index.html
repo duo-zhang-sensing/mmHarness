@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="mmHarness is the first mmWave sensing harness: a memory, tools, and a distilled policy that turn an mmWave language model into an agent that understands long-horizon human behavior."
+    />
+    <meta property="og:title" content="mmHarness — Harnessing mmWave Language Models to Reason over Long-Horizon Human Behavior" />
+    <meta
+      property="og:description"
+      content="From mmWave language models to mmWave agents: a memory, tools, and a distilled policy that let small LLM agents understand hours of radar data."
+    />
+    <meta property="og:image" content="assets/og.png" />
+    <title>mmHarness | Harnessing mmWave Language Models to Reason over Long-Horizon Human Behavior</title>
+    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="top-nav" aria-label="Page sections">
+      <a class="wordmark" href="#top"><b>mm</b>Harness</a>
+      <div>
+        <a href="#demo">Demo</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#benchmark">Benchmark</a>
+        <a href="#citation">Citation</a>
+      </div>
+    </nav>
+    <header class="paper-header">
+      <main class="hero container" id="top">
+        <div class="publication-meta" aria-label="Publication information">
+          <span class="venue">arXiv</span>
+          <span>2026</span>
+        </div>
+        <h1>Harnessing mmWave Language Models to Reason over Long-Horizon Human Behavior</h1>
+        <p class="subtitle">
+          The first mmWave sensing harness
+        </p>
+        <p class="authors">
+          <a href="https://duo-zhang-sensing.github.io/" target="_blank" rel="noopener">Duo Zhang<sup>1,*</sup></a>,
+          Zhehui Yin<sup>2,*</sup>,
+          Jianyu Sun<sup>2</sup>,
+          Zheyan Li<sup>2</sup>,
+          Xusheng Zhang<sup>2</sup>,
+          Hongliu Yang<sup>2</sup>,<br />
+          Zhaoxin Chang<sup>3</sup>,
+          Yaxiong Xie<sup>4</sup>,
+          Haotong Qin<sup>5</sup>,
+          Tommaso Polonelli<sup>1</sup>,
+          Daqing Zhang<sup>2,3,†</sup>,
+          Michele Magno<sup>1</sup>
+        </p>
+        <p class="affiliation">
+          <span><sup>1</sup>ETH Zurich</span>
+          <span><sup>2</sup>Peking University</span>
+          <span><sup>3</sup>Institut Polytechnique de Paris</span>
+          <span><sup>4</sup>University at Buffalo</span>
+          <span><sup>5</sup>The Hong Kong Polytechnic University</span>
+        </p>
+        <p class="author-note"><sup>*</sup>Equal contribution &nbsp; <sup>†</sup>Corresponding author</p>
+
+        <div class="link-row" aria-label="Project resources">
+          <a class="resource" href="https://arxiv.org/abs/2612.48125" target="_blank" rel="noopener">
+            <span class="icon">PDF</span> Paper <small>arXiv</small>
+          </a>
+          <a class="resource video-link" href="https://youtu.be/Rvm3oJtYLPk" target="_blank" rel="noopener">
+            <span class="icon">▶</span> Video <small>demo</small>
+          </a>
+          <span class="resource disabled" aria-disabled="true">
+            <span class="icon">&lt;/&gt;</span> Code <small>coming soon</small>
+          </span>
+          <span class="resource disabled" aria-disabled="true">
+            <span class="icon">◫</span> Dataset <small>coming soon</small>
+          </span>
+        </div>
+      </main>
+    </header>
+
+    <main>
+      <section class="core-focus" aria-labelledby="core-question">
+        <div class="container core-focus-inner">
+          <div class="focus-question">
+            <span class="focus-label">From mmWave language model to mmWave agent</span>
+            <h2 id="core-question">
+              An mmWave language model understands a few seconds of radar data.
+              Human behavior unfolds over hours.
+            </h2>
+          </div>
+          <div class="focus-flow" aria-hidden="true">→</div>
+          <div class="focus-solution">
+            <span class="focus-label">The harness</span>
+            <h3>Memory, tools, and policy as one system</h3>
+            <p>
+              A <b>layered memory</b> organizes point clouds, poses, and
+              mmWave LM descriptions into states and events.
+              <b>Tools</b> query this memory, packaging our knowledge of
+              mmWave sensing for an LLM to call. A distilled <b>policy</b> teaches a small LLM when to
+              call which. Together they turn an mmWave LM into an agent that
+              understands hours of human behavior.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="container teaser" id="overview">
+        <img
+          src="assets/overview.webp"
+          alt="An hour of one person's activity as a timeline. An existing mmWave LM sees one 5-second window. In mmHarness, the mmWave LM writes into a memory, tools read the memory, and an agent LLM calls the tools to answer three questions about the hour."
+        />
+        <p class="figure-caption">
+          Existing mmWave LMs perceive only seconds of data. <b>mmHarness</b>
+          lets small LLM agents understand long-term human behavior.
+        </p>
+      </section>
+
+      <section class="video-section" id="demo">
+        <div class="container">
+          <h2>Video Demo</h2>
+          <div class="video-frame">
+            <a
+              class="video-poster"
+              href="https://youtu.be/Rvm3oJtYLPk"
+              target="_blank"
+              rel="noopener"
+              aria-label="Watch the mmHarness video demonstration on YouTube"
+            >
+              <img
+                src="https://i.ytimg.com/vi/Rvm3oJtYLPk/maxresdefault.jpg"
+                alt="mmHarness video demonstration cover"
+                loading="lazy"
+              />
+              <span class="video-shade" aria-hidden="true"></span>
+              <span class="play-button" aria-hidden="true"><i></i></span>
+              <span class="video-poster-label">Watch the demo on YouTube&nbsp;↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="container prose" id="abstract">
+        <h2>Abstract</h2>
+        <p>
+          Long-term human behavior understanding is essential for healthcare
+          and smart homes. Millimeter-wave (mmWave) language models (mmWave
+          LMs) enable privacy-preserving human understanding, but only over a
+          few seconds. We present <b>mmHarness</b>, a harness that enables
+          small LLM agents to reason about human behavior over hours of mmWave
+          radar data. Our key insight is that an hour-scale question decomposes
+          into second-scale perception and exact computation over time.
+          mmHarness moves this computation out of the LLM: a layered memory
+          organizes what the mmWave LM perceives in short windows, and grounded
+          tools compute answers from it and look again when needed, leaving the
+          agent LLM only to plan. For privacy, the agent LLM must be small
+          enough to run at home so that no data leaves it, but small models
+          plan poorly out of the box; we therefore distill the planning policy
+          of a large LLM into agent LLMs of 2B, 4B, and 9B parameters. We also
+          build <b>mmHourQA</b>, the first benchmark for hour-scale mmWave
+          reasoning, with 110 sequences from 19 subjects. Across model sizes,
+          mmHarness outperforms long-context prompting, retrieval-augmented
+          generation, and a generic agent by 21–37 points in single-turn
+          accuracy, and even the 2B agent matches a cloud LLM that reads the
+          full record. A real 24-hour recording shows its potential for
+          continuous monitoring.
+        </p>
+      </section>
+
+      <section class="soft-section" id="method">
+        <div class="container paper-section">
+          <h2>Method</h2>
+          <img
+            class="paper-figure"
+            src="assets/method.webp"
+            alt="Architecture of mmHarness: the radar stream passes through the mmWave LM into a layered memory of records, states and events; tools for find, compute, summarize and look again read the memory; a small distilled agent LLM calls the tools. Below, the policy distillation pipeline."
+          />
+          <div class="method-grid">
+            <article>
+              <h3><span>1</span> Layered memory</h3>
+              <p>
+                Every 5-second window becomes a record: the location from the
+                point cloud, the 3D pose, and the mmWave LM's description.
+                Records are fused into per-second states and events.
+              </p>
+            </article>
+            <article>
+              <h3><span>2</span> Grounded tools</h3>
+              <p>
+                Tools read the memory to <i>find</i>, <i>compute</i>, and
+                <i>summarize</i>, and <i>look again</i> at a moment by
+                re-asking the mmWave LM.
+              </p>
+            </article>
+            <article>
+              <h3><span>3</span> Policy distillation</h3>
+              <p>
+                Small agent LLMs (2B, 4B, 9B) learn when to call which tool
+                from the trajectories of a large LLM, so everything runs
+                locally.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="container paper-section" id="results">
+        <h2>Results</h2>
+        <p class="section-intro">
+          Average accuracy (%) on the mmHourQA test split, over single-turn,
+          multi-turn, and open-ended questions.
+        </p>
+        <div class="table-wrap">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th scope="col">Method</th>
+                <th scope="col">Qwen3.5-2B</th>
+                <th scope="col">Qwen3.5-4B</th>
+                <th scope="col">Qwen3.5-9B</th>
+                <th scope="col" class="cloud">DeepSeek Flash <small>cloud</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Long-context</th><td>44.8</td><td>67.4</td><td>67.7</td><td class="cloud">86.6</td></tr>
+              <tr><th scope="row">RAG</th><td>43.6</td><td>48.3</td><td>53.7</td><td class="cloud">66.2</td></tr>
+              <tr><th scope="row">Generic agent</th><td>43.1</td><td>57.6</td><td>47.4</td><td class="cloud">72.3</td></tr>
+              <tr class="ours"><th scope="row">mmHarness</th><td>87.2</td><td>90.3</td><td>91.8</td><td class="cloud">90.9</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="result-note">
+          A 2B agent with mmHarness matches a cloud LLM that reads the full
+          record, and runs on a laptop GPU with 3.2&nbsp;GB of memory.
+        </p>
+
+        <div class="narrow-figure">
+          <img
+            class="paper-figure"
+            src="assets/day.webp"
+            alt="A 24-hour recording in a bedroom: video frames, the states from the video and from the memory, and six answers of mmHarness."
+          />
+        </div>
+        <p class="figure-caption">
+          A real 24-hour recording: states from the video and from the memory,
+          and six answers of mmHarness.
+        </p>
+      </section>
+
+      <section class="soft-section" id="benchmark">
+        <div class="container paper-section">
+          <h2>mmHourQA</h2>
+          <p class="section-intro">
+            The first benchmark for hour-scale reasoning over mmWave radar
+            data, with single-turn, multi-turn, and open-ended questions.
+          </p>
+          <div class="stats">
+            <div><strong>110</strong><span>sequences</span></div>
+            <div><strong>19</strong><span>subjects</span></div>
+            <div><strong>60</strong><span>hours</span></div>
+            <div><strong>85</strong><span>minutes, longest sequence</span></div>
+          </div>
+          <p class="dataset-access">
+            <span>The code and mmHourQA will be released upon publication.</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="container paper-section citation-section" id="citation">
+        <h2>Citation</h2>
+        <div class="citation-box">
+          <button type="button" id="copy-citation" aria-label="Copy BibTeX citation">Copy</button>
+          <pre id="bibtex"><code>@misc{zhang2026mmharness,
+  title = {Harnessing {mmWave} Language Models to Reason over Long-Horizon Human Behavior},
+  author = {Duo Zhang and Zhehui Yin and Jianyu Sun and Zheyan Li and Xusheng Zhang and Hongliu Yang and Zhaoxin Chang and Yaxiong Xie and Haotong Qin and Tommaso Polonelli and Daqing Zhang and Michele Magno},
+  year = {2026},
+  eprint = {2612.48125},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.48125}
+}</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p><b>mmHarness</b> · arXiv:2612.48125, 2026</p>
+        <p>ETH Zurich · Peking University · Institut Polytechnique de Paris · University at Buffalo · The Hong Kong Polytechnic University</p>
+      </div>
+    </footer>
+    <script>
+      const copyButton = document.getElementById("copy-citation");
+      copyButton?.addEventListener("click", async () => {
+        const citation = document.getElementById("bibtex")?.innerText ?? "";
+        await navigator.clipboard.writeText(citation);
+        copyButton.textContent = "Copied";
+        window.setTimeout(() => { copyButton.textContent = "Copy"; }, 1600);
+      });
+    </script>
+    <!-- Cloudflare Web Analytics -->
+    <script
+      type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token":"f2447f41adbe41fd87b23d76f05871e2"}'>
+    </script>
+    <!-- End Cloudflare Web Analytics -->
+  </body>
+</html>
